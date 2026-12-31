@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  --pozadi: #f2f5f9;
+  --text: #172b45;
+  --tlumeny: #53667d;
+  --okraj: #dce4ef;
+  --modra: #2852a3;
+  --ruzova: #ac3159;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 15px/1.45 "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard { width: min(100%, 1512px); padding: 26px 30px 16px; margin: auto; }
+
+.hlavicka {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(470px, 1.1fr);
+  align-items: end;
+  gap: 20px;
+  padding: 0 0 19px;
+  border-bottom: 1px solid #cbd7e7;
+  margin-bottom: 17px;
+}
+
+h1 {
+  font-size: clamp(29px, 3.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.podtitulek { color: var(--tlumeny); margin: 7px 0 0; }
+.filtry { display: grid; grid-template-columns: 1.4fr .7fr 1fr 1fr; gap: 9px; }
+.filtr { min-width: 0; }
+.filtr label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 5px; }
+.filtr:focus-within label { color: var(--modra); }
+
+.karty, .hlavni-panely, .spodni-panely { display: grid; gap: 14px; }
+.karty { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hlavni-panely { grid-template-columns: 1.12fr 1fr; }
+.spodni-panely { grid-template-columns: 0.94fr 1.14fr 1fr; margin-top: 14px; }
+
+.kpi, .panel {
+  background: white;
+  border: 1px solid var(--okraj);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.kpi { padding: 11px 15px 12px; border-top: 3px solid #aebdd2; }
+.kpi-eu { border-top-color: var(--modra); }
+.kpi-vyber { border-top-color: var(--ruzova); }
+.kpi-nazev { margin: 0; font-size: 14px; font-weight: 700; }
+.kpi-cislo { margin: 3px 0 2px; font-size: clamp(27px, 3.3vw, 42px); line-height: 1.13;
+             font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.kpi-eu .kpi-cislo, .eu { color: var(--modra); }
+.kpi-vyber .kpi-cislo, .cesko { color: var(--ruzova); }
+.kpi-kategorie { margin: 0; font-size: 14px; font-weight: 600; }
+.kpi-detail, .stav, .popis, footer { color: var(--tlumeny); font-size: 13px; }
+.kpi-detail { margin: 4px 0 0; }
+.stav { margin: 8px 0 13px; }
+
+.panel { padding: 13px 15px 9px; }
+.panel h2 { font-size: 19px; line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
+.popis { margin: 4px 0 8px; }
+.graf { --vyska-grafu: 198px; min-width: 0; }
+.graf-velky { --vyska-grafu: 268px; }
+#mapa { background: #f8fafc; border-radius: 7px; overflow: hidden; }
+#zebricek { --vyska-grafu: 295px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 9px; margin: 7px 0 1px;
+           font-size: 12px; color: var(--tlumeny); }
+.legenda > span { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.vzorek { display: inline-block; width: 12px; height: 10px; border: 1px solid; border-radius: 2px; }
+.legenda > span:last-child .vzorek { border-width: 2px; }
+
+.tabulka table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabulka th, .tabulka td { padding: 6px 6px; border-bottom: 1px solid #e8edf4; }
+.tabulka th { text-align: left; }
+.tabulka thead { background: #f2f5fa; }
+.tabulka thead th:not(:first-child), .tabulka td { text-align: right; white-space: nowrap; }
+.tabulka tbody th { font-weight: 500; }
+.tabulka td { font-variant-numeric: tabular-nums; font-weight: 650; }
+.tabulka sup { color: var(--tlumeny); padding-left: 2px; }
+.tabulka tr:last-child > * { border-bottom-color: transparent; }
+footer { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; margin-top: 12px; }
+footer p { margin: 0; }
+a { color: var(--modra); text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .hlavicka { grid-template-columns: 1fr; gap: 14px; }
+  .spodni-panely { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .dashboard { padding: 17px 13px 12px; }
+  .karty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hlavni-panely, .spodni-panely { grid-template-columns: minmax(0, 1fr); }
+  .filtry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .karty, .hlavni-panely, .spodni-panely { gap: 10px; }
+  .panel { padding-left: 12px; padding-right: 12px; }
+}
